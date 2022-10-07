@@ -43,20 +43,24 @@ def _mkdir(path):
 def hardlink(source, destination):
     '''
     Creates a hard-link from the source to the destination.  Will throw
-    an exception if the source does not exist, or if the destination does.
+    an exception if the source does not exist.  If the destination exists
+    will either overwrite or skip, depending on options.should_overwrite
     '''
+    should_remove_extant_destination_file = False
     if os.path.exists(destination):
         source_inode = os.stat(source).st_ino
         destination_inode = os.stat(destination).st_ino
-        if options.should_overwrite or source_inode != destination_inode:
-            unlink(destination)
-        else:
+        if source_inode == destination_inode or not options.should_overwrite:
             if options.is_testing and options.is_verbose:
-                print('# ln "%s" "%s" # destination already exists' % (source, destination))
+                print('# ln -f "%s" "%s" # destination already exists' % (source, destination))
             return
+        should_remove_extant_destination_file = True
+    
+    
     if options.is_testing:
-        print('ln "%s" "%s"' % (source, destination))
+        print('ln -f "%s" "%s"' % (source, destination))
     else:
+        if should_remove_extant_destination_file: os.unlink(destination)
         os.link(source, destination)
 
 def unlink(path):
