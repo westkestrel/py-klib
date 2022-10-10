@@ -1,3 +1,31 @@
+# 0.1.1 (October 9, 2022)
+
+## args module
+
+### args.parse_args()
+
+Now handles complex script descriptions better. To wit: it preserves newlines and other
+whitespace.
+
+Now accepts an optional argv parameter, which will override the actual sys.argv.  This is
+primarily for the benefit of unit tests.
+
+## cmd module
+
+### cmd.mkdir()
+
+Now short-circuits if the path exists rather than if it is a directory.  This is primarily
+for the benefit of unit tests that mock isdir() to simply check the path for a file
+extension.
+
+### cmd.rename()
+
+New function which renames (or moves) files and directories.
+
+### cmd.rmdir()
+
+New function which deletes directories if they are empty.
+
 # 0.1.0 (October 8, 2022)
 
 Initial internal release.
