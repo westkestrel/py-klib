@@ -79,5 +79,27 @@ def unlink(path):
         else:
             os.unlink(path)
 
+def rename(path, new_path):
+    '''
+    Moves a file to a new location, creating the parent directories if necessary.
+    '''
+    if path == new_path:
+        return
+    if not os.path.exists(os.path.dirname(new_path)):
+        mkdir(os.path.dirname(new_path))
+    if options.should_overwrite:
+        if options.is_testing:
+            print('rm -f "%s"' % new_path)
+            print('mv -n "%s" "%s"' % (path, new_path))
+        else:
+            if os.path.exists(new_path):
+                os.unlink(new_path)
+            os.rename(path, new_path)
+    else:
+        if options.is_testing:
+            print('mv -n "%s" "%s"' % (path, new_path))
+        else:
+            os.rename(path, new_path)
+
 if __name__ == '__main__':
     fatal('Do not run this script directly; import functions from it into your other scripts.')
