@@ -79,6 +79,15 @@ def unlink(path):
         else:
             os.unlink(path)
 
+def rmdir(path):
+    '''
+    Deletes the folder at the requested path.  Will fail if the directory is not empty.
+    '''
+    if options.is_testing:
+        print('rmdir "%s"' % path)
+    elif os.path.exists(path):
+        os.rmdir(path)
+
 def rename(path, new_path):
     '''
     Moves a file to a new location, creating the parent directories if necessary.
