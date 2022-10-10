@@ -34,7 +34,7 @@ def mkdir(path):
             _mkdir(path)
             
 def _mkdir(path):
-    if os.path.isdir(path):
+    if os.path.exists(path):
         return
     parent = os.path.dirname(path)
     _mkdir(parent)
