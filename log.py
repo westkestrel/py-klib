@@ -31,6 +31,19 @@ class LogCounts:
         self.warnings = 0
         self.errors = 0
         self.fatals = 0
+        
+    def reset(self):
+        '''
+        Reset all log counts to zero. You should do this between
+        unit tests.
+        '''
+        self.debugs = 0
+        self.vlogs = 0
+        self.logs = 0
+        self.stages = 0
+        self.warnings = 0
+        self.errors = 0
+        self.fatals = 0
 
 log_counts = LogCounts()
 
