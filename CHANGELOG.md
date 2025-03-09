@@ -1,3 +1,13 @@
+# 0.2.0 (May 2, 2024)
+
+## log module
+
+Add a reset() function that can be called before unit tests to set all log counts to zero,
+so the test can assert that the expected number of log calls were invoked.
+
+Add an optional trailing_newline parameter to all of the log functions. This defaults to
+True, and callers can pass False to suppress the trailing newline (and force a flush).
+
 # 0.1.1 (October 9, 2022)
 
 ## args module
