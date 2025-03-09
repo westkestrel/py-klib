@@ -17,7 +17,6 @@ You can then write scripts that import and utilizes the shared library code.
 
 ```
 cat > my-script.py << EOF
-EOF
 #!/usr/bin/env python3
 '''
 A sample script
