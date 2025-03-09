@@ -40,19 +40,23 @@ class Parser:
         module = _Module(*args, **kwargs)
         self.modules.append(module)
         
-    def parse_args(self, description):
+    def parse_args(self, description, argv = None):
         '''
         This method combines the argparse.ArgumentParser constructor and parse_args()
         method.  Call it to parse the command-line arguments and return an options
         object (the same options object that you an import directly from this module).
         '''
-        parser = argparse.ArgumentParser(description=description)
+        dlines = description.split('\n\n')
+        parser = argparse.ArgumentParser(
+            description=dlines[0],
+            epilog='\n\n'.join(dlines[1::]),
+            formatter_class=argparse.RawDescriptionHelpFormatter)
         attributes = list()
         for module in self.modules:
             parser.add_argument(*module.args, **module.kwargs)
             try: attributes.append(module.kwargs['dest'])
             except KeyError: attributes.append(module.args[0])
-        parsed_options = parser.parse_args()
+        parsed_options = parser.parse_args(argv)
         for attr in attributes:
             setattr(self.options, attr, getattr(parsed_options, attr))
         return self.options
