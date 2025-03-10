@@ -47,7 +47,7 @@ class LogCounts:
 
 log_counts = LogCounts()
 
-def debug(*args, trailing_newline=True):
+def debug(*args, sep=' ', end='\n', file=None, flush=False):
     '''
     Print to stderr if -g or --debug was passed to the script.
     '''
@@ -55,37 +55,37 @@ def debug(*args, trailing_newline=True):
     if not options.is_debugging:
         return
     args = tuple(args)
-    if len(args) > 0: eprint('Debug:', *args, trailing_newline=trailing_newline)
-    else: eprint(trailing_newline=trailing_newline)
+    if len(args) > 0: eprint('Debug:', *args, sep=sep, end=end, file=file, flush=flush)
+    else: eprint(sep=sep, end=end, file=file, flush=flush)
     
-def vlog(*args, trailing_newline=True):
+def vlog(*args, sep=' ', end='\n', file=None, flush=False):
     '''
     Print to stderr if -v or --verbose was passed to the script.
     '''
     log_counts.vlogs += 1
     if not options.is_verbose:
         return
-    eprint(*args, trailing_newline=trailing_newline)
+    eprint(*args, sep=sep, end=end, file=file, flush=flush)
     
-def log(*args, trailing_newline=True):
+def log(*args, sep=' ', end='\n', file=None, flush=False):
     '''
     Print to stderr unless -s or --silent was passed to the script.
     '''
     log_counts.logs += 1
     if options.is_silent:
         return
-    eprint(*args, trailing_newline=trailing_newline)
+    eprint(*args, sep=sep, end=end, file=file, flush=flush)
     
 stage = 0
-def log_stage(*args, trailing_newline=True):
+def log_stage(*args, sep=' ', end='\n', file=None, flush=False):
     '''
     Like log(), but prefixes with an auto-incrementing stage number.
     '''
     log_counts.stages += 1
     if not options.is_silent:
-        eprint('\n## Stage %d:' % log_counts.stages, *args, trailing_newline=trailing_newline)
+        eprint('\n## Stage %d:' % log_counts.stages, *args, sep=sep, end=end, file=file, flush=flush)
     
-def warn(*args, trailing_newline=True):
+def warn(*args, sep=' ', end='\n', file=None, flush=False):
     '''
     Print to stderr unless -s or --silent was passed to the script.
     '''
@@ -93,10 +93,10 @@ def warn(*args, trailing_newline=True):
     if options.is_silent:
         return
     args = tuple(args)
-    if len(args) > 0: eprint('Warning:', *args, trailing_newline=trailing_newline)
-    else: eprint()
+    if len(args) > 0: eprint('Warning:', *args, sep=sep, end=end, file=file, flush=flush)
+    else: eprint(sep=sep, end=end, file=file, flush=flush)
     
-def error(*args, trailing_newline=True):
+def error(*args, sep=' ', end='\n', file=None, flush=False):
     '''
     Print to stderr unless -s or --silent was passed to the script.
     '''
@@ -104,23 +104,22 @@ def error(*args, trailing_newline=True):
     if options.is_silent:
         return
     args = tuple(args)
-    if len(args) > 0: eprint('Error:', *args, trailing_newline=trailing_newline)
-    else: eprint()
+    if len(args) > 0: eprint('Error:', *args, sep=sep, end=end, file=file, flush=flush)
+    else: eprint(sep=sep, end=end, file=file, flush=flush)
     
-def fatal(*args, trailing_newline=True):
+def fatal(*args, sep=' ', end='\n', file=None, flush=False):
     '''
     Print to stderr and terminate the script.
     '''
     log_counts.fatals += 1
-    eprint('Fatal:', *args, trailing_newline=trailing_newline)
+    eprint('Fatal:', *args, sep=sep, end=end, file=file, flush=flush)
     sys.exit(1)
     
-def eprint(*args, trailing_newline=True):
+def eprint(*args, sep=' ', end='\n', file=None, flush=False):
     '''
     Like the built-in print(), but writes to stderr.
     '''
-    sys.stderr.write(' '.join(map(str, args)) + ('\n' if trailing_newline else ''))
-    sys.stderr.flush()
+    print(*args, sep=sep, end=end, file=file if file is not None else sys.stderr, flush=flush)
 
 if __name__ == '__main__':
     fatal('Do not run this script directly; import functions from it into your other scripts.')
