@@ -15,8 +15,8 @@ parser.add_argument('-f', '--force', dest='should_overwrite',
 parser.add_argument('-t', '--test', dest='is_testing',
     action='store_const', const=True, default=False,
     help='''
-        Output commands instead of executing them.  After examining
-        this output (just stdout, not stderr) to satisfy yourself
+        Print commands instead of executing them (even if --silent
+        was passed).  After examining this output to satisfy yourself
         that it is correct, you should be able to pipe it to bash
         to perform the work.
     ''')
