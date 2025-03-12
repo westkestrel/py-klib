@@ -1,3 +1,15 @@
+# 0.3.1 (Mar 11, 2024)
+
+## args module
+
+When calling `parser.parse_args(description=__doc__)`, if the doc comment contains a
+line consisting of three hyphens (---) then when the user runs the script with -h/--help
+the text above the hyphens will appear above the argument description, and the text below
+the hyphens will appear below.
+
+If the doc comment does not contain any hyphens then the usual "first paragraphs appears
+above, remaining paragraphs appear below" logic will hold true.
+
 # 0.3.0 (Mar 11, 2024)
 
 ## log module
