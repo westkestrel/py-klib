@@ -1,3 +1,20 @@
+# 0.3.0 (Mar 11, 2024)
+
+## log module
+
+Replace trailing_newline (boolean) parameters with sep, end, file, and flush parameters
+(for parity with the built-in print() function).
+
+The log(), vlog(), and log_stage() now write to stdout.  The debug, warn, error, etc.
+functions continue to write to stderr.
+
+Add new elog(), evlog(), and elog_stage() functions that write to stderr, for people who
+still want that behaviour. Note that the following two calls are equivalent:
+  elog('some text') 
+  log('some text', file=sys.stderr)
+  
+Update the text of the documentation for the -t/--test command-line argument.
+
 # 0.2.0 (May 2, 2024)
 
 ## log module
