@@ -6,10 +6,18 @@ To use it, import parser and options.  Call parser.add_argument() to register yo
 module's command-line options, and refer to options to get the values.  See the standard
 argparse module for more details).
 
-Note that if two different modules register the same argument an exception will be thrown.
+If two different modules register the same argument an exception will be raised.
+
+When you call parser.parse_args() you should pass description=__doc__, which will use
+the doc comment at the top of the file as the script description when users run the
+script with -h/--help.  If the doc comment contains more than one paragraph, the first
+paragraph will appear before the argument descriptions, and the remaining paragraphs will
+appear after.  If you want the break to appear in a different place, put in a line that
+contains three hyphens (---) where you want the break to occur.
 '''
 
 import argparse
+import re
 
 class _Module:
     def __init__(self, *args, **kwargs):
@@ -46,7 +54,8 @@ class Parser:
         method.  Call it to parse the command-line arguments and return an options
         object (the same options object that you an import directly from this module).
         '''
-        dlines = description.split('\n\n')
+        dlines = re.split(r'\n+---\n+', description)
+        if len(dlines) == 1: dlines = description.split('\n\n')
         parser = argparse.ArgumentParser(
             description=dlines[0],
             epilog='\n\n'.join(dlines[1::]),
