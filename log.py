@@ -89,7 +89,7 @@ def evlog(*args, sep=' ', end='\n', file=sys.stderr, flush=False):
         return
     print(*args, sep=sep, end=end, file=file, flush=flush)
     
-def elog(*args, sep=' ', end='\n', file=sys.stdout, flush=False):
+def elog(*args, sep=' ', end='\n', file=sys.stderr, flush=False):
     '''
     Print to stderr unless -s or --silent was passed to the script.
     (equivalent to log(..., file=sys.stderr))

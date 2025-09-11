@@ -1,3 +1,9 @@
+# 0.3.2 (Sep 10, 2025)
+
+## log module
+
+Bugfix: the elog() command was logging to stdout, not stderr.
+
 # 0.3.1 (Mar 11, 2024)
 
 ## args module
