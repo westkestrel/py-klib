@@ -1,3 +1,9 @@
+# 0.3.3 (May 1, 2025)
+
+Add a *pyproject.toml* file and update the installation instructions in the README.
+Note that I am adding the pyproject file to give me a place to formally declare the
+project version number. I am *not* yet publishing the module to PyPI.
+
 # 0.3.2 (Sep 10, 2025)
 
 ## log module
